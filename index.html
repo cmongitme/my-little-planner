@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3f1">
+  <meta name="description" content="A personal, customizable digital planner.">
+  <title>My Little Planner</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">✿</div>
+        <div><div class="brand-name">little planner</div><div class="brand-subtitle">your space, your pace</div></div>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav id="navList" class="nav-list" aria-label="Planner sections"></nav>
+      <button class="add-panel-btn" id="addPanel"><span>＋</span> Add a panel</button>
+      <div class="sidebar-bottom">
+        <button class="side-tool" id="settingsButton"><span>⚙</span> Settings</button>
+        <div class="sidebar-foot">Made for your everyday ✨</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>MY PLANNER</span><b>/</b><strong id="sectionCrumb">Day</strong></div>
+        <div class="top-actions">
+          <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your planner…" autocomplete="off"></label>
+          <button class="avatar" id="quickAdd" title="Quick add">＋</button>
+        </div>
+      </header>
+      <section class="workspace" id="workspace">
+        <div class="page page-primary" id="primaryPage"></div>
+        <div class="page page-secondary" id="secondaryPage"></div>
+      </section>
+      <footer class="app-footer"><span id="saveStatus">All changes saved</span><span id="todayLabel"></span></footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <dialog id="panelDialog" class="modal">
+    <form method="dialog" id="panelForm">
+      <div class="modal-head"><div><div class="eyebrow">PERSONALIZE</div><h2 id="panelDialogTitle">Add a panel</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <label class="field-label" for="panelName">Panel name</label>
+      <input id="panelName" class="text-field" maxlength="24" placeholder="e.g. Projects" required>
+      <label class="field-label" for="panelIcon">Choose an icon</label>
+      <select id="panelIcon" class="text-field">
+        <option>✦</option><option>♡</option><option>✿</option><option>☼</option><option>▤</option><option>✎</option><option>⌂</option><option>☆</option><option>☁</option><option>♧</option>
+      </select>
+      <input type="hidden" id="editingPanelId">
+      <div class="modal-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button class="btn btn-primary" id="savePanel" value="default">Save panel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="modal settings-modal">
+    <form method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">YOUR PREFERENCES</div><h2>Settings</h2></div><button class="icon-btn" value="cancel">×</button></div>
+      <div class="setting-row"><div><strong>Accent theme</strong><p>Choose your planner's mood.</p></div><select id="themeSelect" class="text-field compact"><option value="blush">Blush & cream</option><option value="lilac">Lilac & ivory</option><option value="sage">Sage & oat</option><option value="mono">Soft monochrome</option></select></div>
+      <div class="setting-row"><div><strong>Landscape spread</strong><p>Show two useful pages side by side.</p></div><span class="status-pill">ON</span></div>
+      <div class="setting-row"><div><strong>Backup your planner</strong><p>Export your sections, tasks and notes.</p></div><button type="button" class="btn btn-quiet" id="exportData">Export</button></div>
+      <div class="setting-row"><div><strong>Restore a backup</strong><p>Import a previously exported JSON file.</p></div><label class="btn btn-quiet file-label">Import<input type="file" id="importData" accept="application/json" hidden></label></div>
+      <div class="modal-actions"><button class="btn btn-primary" value="close">Done</button></div>
+    </form>
+  </dialog>
+  <input type="file" id="hiddenImport" accept="application/json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

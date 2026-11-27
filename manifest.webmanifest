@@ -1,0 +1,19 @@
+{
+  "name": "My Little Planner",
+  "short_name": "Planner",
+  "description": "Your personal, customizable digital planner.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3f1",
+  "theme_color": "#f7f3f1",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
