@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f3f1">
+  <meta name="theme-color" content="#f3f2e9">
   <meta name="description" content="A personal, customizable digital planner.">
   <title>My Little Planner</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -33,8 +33,8 @@
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
         <div class="breadcrumb"><span>MY PLANNER</span><b>/</b><strong id="sectionCrumb">Day</strong></div>
         <div class="top-actions">
-          <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your planner…" autocomplete="off"></label>
-          <button class="avatar" id="quickAdd" title="Quick add">＋</button>
+          <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your planner…" aria-label="Search your planner" autocomplete="off"></label>
+          <button class="avatar" id="quickAdd" title="Create something new" aria-label="Create something new">＋</button>
         </div>
       </header>
       <section class="workspace" id="workspace">
@@ -63,7 +63,7 @@
   <dialog id="settingsDialog" class="modal settings-modal">
     <form method="dialog">
       <div class="modal-head"><div><div class="eyebrow">YOUR PREFERENCES</div><h2>Settings</h2></div><button class="icon-btn" value="cancel">×</button></div>
-      <div class="setting-row"><div><strong>Accent theme</strong><p>Choose your planner's mood.</p></div><select id="themeSelect" class="text-field compact"><option value="blush">Blush & cream</option><option value="lilac">Lilac & ivory</option><option value="sage">Sage & oat</option><option value="mono">Soft monochrome</option></select></div>
+      <div class="setting-row"><div><strong>Accent theme</strong><p>Choose your planner's mood.</p></div><select id="themeSelect" class="text-field compact"><option value="sage">Sage & oat · Default</option><option value="blush">Blush & cream</option><option value="lilac">Lilac & ivory</option><option value="mono">Soft monochrome</option></select></div>
       <div class="setting-row"><div><strong>Landscape spread</strong><p>Show two useful pages side by side.</p></div><span class="status-pill">ON</span></div>
       <div class="setting-row"><div><strong>Backup your planner</strong><p>Export your sections, tasks and notes.</p></div><button type="button" class="btn btn-quiet" id="exportData">Export</button></div>
       <div class="setting-row"><div><strong>Restore a backup</strong><p>Import a previously exported JSON file.</p></div><label class="btn btn-quiet file-label">Import<input type="file" id="importData" accept="application/json" hidden></label></div>

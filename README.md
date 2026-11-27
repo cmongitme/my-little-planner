@@ -1,4 +1,4 @@
-# My Little Planner — starter app
+# My Little Planner — Phase 1 sage planner-book foundation
 
 This is a first working prototype of a personal planner PWA.
 
@@ -9,7 +9,9 @@ This is a first working prototype of a personal planner PWA.
 - Task completion and deletion.
 - Notes and daily writing autosaved in IndexedDB (with localStorage fallback).
 - Search across saved task, note-title, and planner-writing content.
-- Theme settings and JSON export/import backup.
+- Sage-first theme settings and JSON export/import backup.
+- Planner-book visual treatment with persistent right-edge navigation tabs.
+- Subtle page-turn transitions and responsive single-/two-page layouts.
 - Portrait single-page layout and landscape two-page spread.
 - PWA manifest and service worker for installability/offline app shell.
 
@@ -34,7 +36,7 @@ For a quick local preview, use a local web server (not `file://`):
 
 ## Important prototype notes
 - Planner data is stored locally in the browser on this device. Export JSON backups regularly.
-- This prototype does not sync between devices. Cloud sync and secure accounts are a later phase.
-- The landscape spread uses two complementary panels for each planner section. It is not a fixed PDF spread.
+- Cloud synchronization, secure accounts, external calendar connections and reliable scheduled push reminders are not implemented in Phase 1.
+- The landscape spread uses two complementary interactive panels for each planner section. Phase 1 establishes the book-style foundation; later phases will expand the page layouts and interaction model.
 - The initial calendar is a visual monthly overview; event/task date integration can be expanded in the next development pass.
 - The Google Fonts import needs internet access; system fonts remain as fallback.
