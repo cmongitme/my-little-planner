@@ -48,15 +48,11 @@
   <div class="overlay" id="overlay"></div>
   <dialog id="panelDialog" class="modal">
     <form method="dialog" id="panelForm">
-      <div class="modal-head"><div><div class="eyebrow">PERSONALIZE</div><h2 id="panelDialogTitle">Add a panel</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <div class="modal-head"><div><div class="eyebrow">PERSONALIZE</div><h2 id="panelDialogTitle">Add a panel</h2></div><button type="button" class="icon-btn" id="cancelPanel" aria-label="Close">×</button></div>
       <label class="field-label" for="panelName">Panel name</label>
       <input id="panelName" class="text-field" maxlength="24" placeholder="e.g. Projects" required>
-      <label class="field-label" for="panelIcon">Choose an icon</label>
-      <select id="panelIcon" class="text-field">
-        <option>✦</option><option>♡</option><option>✿</option><option>☼</option><option>▤</option><option>✎</option><option>⌂</option><option>☆</option><option>☁</option><option>♧</option>
-      </select>
       <input type="hidden" id="editingPanelId">
-      <div class="modal-actions"><button class="btn btn-quiet" value="cancel">Cancel</button><button class="btn btn-primary" id="savePanel" value="default">Save panel</button></div>
+      <div class="modal-actions"><button type="button" class="btn btn-quiet" id="cancelPanelFooter">Cancel</button><button type="button" class="btn btn-primary" id="savePanel">Save panel</button></div>
     </form>
   </dialog>
 

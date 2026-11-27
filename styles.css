@@ -322,3 +322,121 @@ body{background:radial-gradient(ellipse at 10% 0%,#e7ecdf 0%,transparent 38%),va
  .topbar{height:43px}
  .app-footer{padding-bottom:3px}
 }
+
+/* Focused usability fixes + tiny planner decorations */
+.nav-icon{display:none!important}
+.nav-item{position:relative}
+.nav-name{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nav-delete{display:grid!important;place-items:center;position:absolute;top:1px;right:2px;width:17px;height:17px;border-radius:50%;background:#fff9f5;color:#9a6c70;font-size:14px;line-height:1;opacity:0;z-index:2}
+.nav-delete{opacity:.88}.nav-item:hover .nav-delete,.nav-delete:focus-visible{opacity:1}
+.month-year-toggle{height:30px;padding:0 10px;border:1px solid #dce7dc;background:#f7fbf6;border-radius:9px;color:var(--accent-deep);font-size:10px;white-space:nowrap}
+.year-overview{margin:10px 0 14px;padding:12px;border:1px solid #e5ece3;border-radius:14px;background:#fbfdf9}
+.year-overview[hidden],.month-grid[hidden]{display:none!important}
+.year-overview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:var(--accent-deep);font-size:11px}
+.year-overview-head span{font-size:9px;color:var(--muted)}
+.year-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.year-month-card{min-width:0;border:1px solid #e8e9df;border-radius:10px;background:#fff;padding:7px 6px;text-align:left;color:var(--ink)}
+.year-month-card>strong{display:block;font-family:"Playfair Display",serif;font-size:11px;color:var(--accent-deep);margin-bottom:5px}
+.mini-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;text-align:center}
+.mini-weekday{font-size:6px;color:#a3a99e}
+.mini-day,.mini-blank{min-width:0;height:13px;display:grid;place-items:center;font-size:7px;border:0;border-radius:4px;background:transparent;color:#777}
+.mini-day.selected{background:#dce9dc;color:#385d43;font-weight:700}
+.mini-day:hover{background:#f4e5e8}
+.planner-stickers{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:12px;padding-top:9px;border-top:1px dashed #e3e9df}
+.planner-stickers span{font-size:19px;filter:drop-shadow(0 2px 2px #5e51421a);transform:rotate(-5deg)}
+.planner-stickers span:nth-child(even){transform:rotate(6deg) translateY(-2px)}
+@media(max-width:760px){.year-month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.month-toolbar{flex-wrap:wrap}.month-event-count{width:100%;margin-left:0}}
+
+
+/* TYPOGRAPHY SYSTEM — consistent across every planner page */
+:root{
+  --font-body:"DM Sans",sans-serif;
+  --font-heading:"Playfair Display",serif;
+  --type-page-title:clamp(24px,2.1vw,30px);
+  --type-section-title:16px;
+  --type-card-title:13px;
+  --type-body:12px;
+  --type-small:10px;
+  --type-micro:9px;
+}
+html,body,button,input,textarea,select{
+  font-family:var(--font-body);
+}
+body{font-size:var(--type-body);line-height:1.5}
+.page h1,.modal h2{
+  font-family:var(--font-heading);
+  font-size:var(--type-page-title);
+  line-height:1.15;
+  font-weight:600;
+  letter-spacing:-.35px;
+}
+.page h2{
+  font-family:var(--font-heading);
+  font-size:20px;
+  line-height:1.2;
+  font-weight:600;
+}
+.page h3{
+  font-family:var(--font-body);
+  font-size:var(--type-section-title);
+  line-height:1.3;
+  font-weight:700;
+}
+.section-title{
+  font-family:var(--font-body);
+  font-size:var(--type-section-title);
+  line-height:1.3;
+  font-weight:700;
+}
+.card strong,.month-section-head strong,.priority-panel strong{
+  font-family:var(--font-body);
+  font-size:var(--type-card-title);
+  line-height:1.35;
+  font-weight:700;
+}
+.page p,.page li,.page label,.page input,.page textarea,.page select,
+.subheading,.task-row,.note-item,.schedule-name,.month-event-title{
+  font-family:var(--font-body);
+  font-size:var(--type-body);
+  line-height:1.5;
+}
+.muted,.setting-row p,.date-add-hint,.calendar-tip,.month-legend,
+.month-event-count,.month-event-category,.tiny-count{
+  font-family:var(--font-body);
+  font-size:var(--type-small);
+  line-height:1.45;
+}
+.eyebrow,.tiny-label,.sidebar-label,.breadcrumb{
+  font-family:var(--font-body);
+  font-size:var(--type-micro);
+  line-height:1.35;
+  font-weight:700;
+  letter-spacing:.9px;
+}
+.date-chip,.btn,.field-label,.setting-row strong{
+  font-family:var(--font-body);
+  font-size:var(--type-small);
+  line-height:1.4;
+}
+.metric{
+  font-family:var(--font-heading);
+  font-size:27px;
+  line-height:1.15;
+}
+.page .calendar-cell,.page .week-day strong,.page .week-day span{
+  font-family:var(--font-body);
+}
+@media(orientation:landscape) and (min-width:650px){
+  .page h1{font-size:clamp(22px,1.8vw,27px)}
+  .page h2{font-size:18px}
+  .section-title,.page h3{font-size:14px}
+  .page p,.page li,.page label,.page input,.page textarea,.page select,
+  .subheading,.task-row,.note-item,.schedule-name,.month-event-title{font-size:11px}
+}
+@media(max-width:760px){
+  .page h1{font-size:26px}
+  .page h2{font-size:19px}
+  .section-title,.page h3{font-size:15px}
+  .page p,.page li,.page label,.page input,.page textarea,.page select,
+  .subheading,.task-row,.note-item,.schedule-name,.month-event-title{font-size:12px}
+}
