@@ -8,7 +8,7 @@ const DEFAULT_PANELS = [
 ];
 const today = new Date();
 const dateKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const defaultState = () => ({panels:DEFAULT_PANELS,active:"day",tasks:[],notes:[],dailyText:{},theme:"blush",schedule:[]});
+const defaultState = () => ({panels:DEFAULT_PANELS,active:"month",tasks:[],notes:[],dailyText:{},theme:"blush",schedule:[]});
 let state = defaultState();
 let db;
 const $ = id => document.getElementById(id);
